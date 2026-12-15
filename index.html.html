@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kaja Laxmi, B.Tech Artificial Intelligence and Machine Learning student at KGiSL Institute of Technology. Python, Flask, SQL and applied ML coursework.">
+<title>Kaja Laxmi | AIML Student Portfolio</title>
+<style>
+:root{color-scheme:light;--ink:#1b2230;--muted:#5d6879;--line:#e3e7ee;--bg:#f8f9fc;--accent:#4f46c8;--soft:#eeedfb;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(248,249,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.03em}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:24px;font-size:.92rem;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.menu{display:none;border:0;background:none;font-size:1.5rem;color:var(--ink);cursor:pointer}
+section{padding:72px 0;scroll-margin-top:68px}
+.hero{padding:88px 0 64px}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.04;letter-spacing:-.06em;margin:0 0 18px;max-width:780px}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);letter-spacing:-.045em;margin:0 0 8px}
+h3{margin:0 0 6px;font-size:1.15rem;letter-spacing:-.02em}
+.lead{font-size:1.1rem;color:var(--muted);max-width:640px;margin:0}
+.sub{color:var(--muted);margin:0 0 28px;max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;padding:11px 20px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--white)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+.facts{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.facts b{color:var(--ink)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0 0 10px;color:var(--muted)}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--soft);color:var(--accent);margin-bottom:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.status h4{margin:0 0 6px;font-size:.9rem}
+.status ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skills h3{font-size:1rem}
+.skills p{font-size:.92rem}
+.edu{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.score{text-align:right;font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1.1}
+.score small{display:block;font-size:.75rem;font-weight:600;color:var(--muted)}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.more{margin-top:18px}.more summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0}.more summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.verify{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:4px 12px}
+.verify:hover{background:var(--accent);color:#fff}
+.verify[hidden]{display:none}
+.cert strong{display:block;font-size:.95rem}
+.cert span{font-size:.82rem;color:var(--muted)}
+.contact{background:var(--soft);border-radius:18px;padding:34px}
+.contact p{color:var(--muted);margin:0 0 20px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-weight:650}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+@media(max-width:760px){
+nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--white);padding:16px 22px;border-bottom:1px solid var(--line);flex-direction:column;gap:12px}
+.nav.open nav{display:flex}
+.menu{display:block}
+.cols,.status,.certs{grid-template-columns:1fr}
+.skills{grid-template-columns:1fr}
+.edu{flex-direction:column}
+.score{text-align:left}
+section{padding:54px 0}
+.hero{padding:60px 0 44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav" id="nav">
+<a class="brand" href="#home">Kaja Laxmi<span>.</span></a>
+<nav>
+<a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certificates</a><a href="#contact">Contact</a>
+</nav>
+<button class="menu" aria-label="Toggle navigation" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+<main>
+
+<section class="hero" id="home"><div class="wrap">
+<h1>AIML student building practical software with Python.</h1>
+<p class="lead">I'm a second-year B.Tech student in Artificial Intelligence and Machine Learning. I'm looking for internships and project work where I can apply Python, SQL and applied ML coursework to real problems.</p>
+<div class="actions">
+<a class="btn primary" href="#projects">See my project</a>
+<a class="btn" href="#contact">Contact me</a>
+<!-- EDIT: add your resume once the PDF is ready, e.g. <a class="btn" href="kaja-laxmi-resume.pdf" download>Download resume</a> -->
+</div>
+<div class="facts">
+<span><b>KGiSL Institute of Technology</b>, B.Tech AIML, 2025 to 2029</span>
+<span><b>8.56 / 10</b> CGPA, first two semesters</span>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<p class="sub">What I study and how I work.</p>
+<div class="card">
+<p>I enjoy mathematics and analytical problem-solving, and I use coursework and small builds to turn those concepts into working code. My current focus is on Python, relational databases and the basics of machine learning, including regression and convolutional networks.</p>
+<p style="margin:0">I'm early in my career, so I'm showing what I've built and studied as it stands, with its current status stated plainly.</p>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Work in progress, with its current status.</p>
+<article class="card">
+<span class="tag">Academic project · In development</span>
+<h3>CareCircle: AI elderly care assistant</h3>
+<p>A web application concept that helps families look after an elderly relative. It sends medication reminders and gives caregivers and doctors a shared view of whether doses were taken.</p>
+<p style="margin:0"><b style="color:var(--ink)">Stack:</b> Python, Flask, MySQL</p>
+<div class="status">
+<div><h4>Current stage</h4><ul>
+<li>Concept and feature scope defined</li>
+<li>Backend and database design under way</li>
+</ul></div>
+<div><h4>Next</h4><ul>
+<li>Working reminder flow</li>
+<li>Caregiver and doctor views</li>
+</ul></div>
+</div>
+<!-- EDIT: add real links once they exist, e.g. <div class="actions"><a class="btn" href="YOUR-REPO-URL" target="_blank" rel="noreferrer">View on GitHub</a></div> -->
+<!-- EDIT: update "Current stage" to match what is actually built, and add screenshots when you have them. -->
+</article>
+<!-- EDIT: add 2 to 3 more <article class="card"> blocks above in the same format as you finish projects. -->
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="sub">Grouped by what I use them for.</p>
+<div class="skills">
+<div class="card"><h3>Languages</h3><p>Python, C, Java</p></div>
+<div class="card"><h3>Web and data</h3><p>Flask, SQL and MySQL, relational database design</p></div>
+<div class="card"><h3>Machine learning</h3><p>Scikit-learn regression, CNNs with TensorFlow, probability and statistics (coursework)</p></div>
+<div class="card"><h3>Tools</h3><p>Git and GitHub, VS Code</p></div>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education</h2>
+<p class="sub">&nbsp;</p>
+<div class="card edu">
+<div>
+<h3>B.Tech, Artificial Intelligence and Machine Learning</h3>
+<p style="margin:0">KGiSL Institute of Technology · 2025 to 2029 · Currently in 2nd year</p>
+</div>
+<div class="score">8.56<small>CGPA / 10, first two semesters</small></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Higher Secondary Education</h3>
+<p style="margin:0">SAV Balakrishna Matric Hr. Sec. School, Vadakkankulam, Tamil Nadu</p>
+</div>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+<h2>Certificates</h2>
+<p class="sub">The six most relevant to AIML and data work.</p>
+<div class="certs">
+<div class="cert"><div><strong>Probability &amp; Statistics for Machine Learning &amp; Data Science</strong><span>DeepLearning.AI · Coursera</span></div><a class="verify" data-key="prob-stats" target="_blank" rel="noreferrer" hidden>Verify on Coursera</a></div>
+<div class="cert"><div><strong>CNNs with TensorFlow: Basics of Machine Learning</strong><span>Coursera</span></div><a class="verify" data-key="cnn-tensorflow" target="_blank" rel="noreferrer" hidden>Verify on Coursera</a></div>
+<div class="cert"><div><strong>Scikit-Learn to Solve Regression Machine Learning Problems</strong><span>Coursera</span></div><a class="verify" data-key="sklearn-regression" target="_blank" rel="noreferrer" hidden>Verify on Coursera</a></div>
+<div class="cert"><div><strong>Introduction to Relational Databases (RDBMS)</strong><span>IBM · Coursera</span></div><a class="verify" data-key="rdbms" target="_blank" rel="noreferrer" hidden>Verify on Coursera</a></div>
+<div class="cert"><div><strong>Decryption with Python</strong><span>Coursera</span></div><a class="verify" data-key="decryption-python" target="_blank" rel="noreferrer" hidden>Verify on Coursera</a></div>
+<div class="cert"><div><strong>Introduction to Tableau</strong><span>Tableau Learning Partner · Coursera</span></div><a class="verify" data-key="tableau" target="_blank" rel="noreferrer" hidden>Verify on Coursera</a></div>
+</div>
+<details class="more"><summary>More certificates (12)</summary>
+<div class="certs" style="margin-top:14px">
+<div class="cert"><div><strong>GenAI Lab IA3, Batch 2 (2025 to 2029)</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="soi-genai-ia3" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>AD Lab IA3, Batch 2 (2025 to 2029)</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="soi-ad-ia3" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>GenAI Lab IA2, Batch 2 (2025 to 2029)</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="soi-genai-ia2" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>AD Lab IA2, Batch 2 (2025 to 2029)</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="soi-ad-ia2" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>GenAI IA1 Assessment, Batch 2 (Sep 2026)</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="genai-ia1" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>IA1 Assessment 2025 to 2029, Batch II (Sep 2026)</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="ia1" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>24USD296 SoI SDC, 1st Year</strong><span>KGiSL Educational Institutions</span></div><a class="verify" data-key="sdc" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>Solidity for Beginners: Write and Test Smart Contracts</strong><span>Coursera</span></div><a class="verify" data-key="solidity" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>Product Development using AutoCAD</strong><span>Coursera</span></div><a class="verify" data-key="autocad" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>Create a No-Code Responsive Website with Webflow</strong><span>Coursera</span></div><a class="verify" data-key="webflow" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>Terraform for Absolute Beginners</strong><span>Coursera</span></div><a class="verify" data-key="terraform" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+<div class="cert"><div><strong>Wireshark for Beginners: Capture Packets</strong><span>Coursera</span></div><a class="verify" data-key="wireshark" target="_blank" rel="noreferrer" hidden>Verify</a></div>
+</div></details>
+<!-- Verification links for all 18 certificates are in the VERIFY list at the bottom of this file. A verify button shows only when a link is present. -->
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="contact">
+<h2>Contact</h2>
+<p>I'm open to internships, projects and conversations with people working in AI and software.</p>
+<div class="links">
+<!-- EDIT: add your email, e.g. <a href="mailto:you@example.com">Email</a> -->
+<a href="https://github.com/kaja200458-stack" target="_blank" rel="noreferrer">GitHub</a>
+<a href="https://www.linkedin.com/in/kaja-kannan-772b50377/" target="_blank" rel="noreferrer">LinkedIn</a>
+<a href="https://leetcode.com/u/kaja17/" target="_blank" rel="noreferrer">LeetCode</a>
+</div>
+</div>
+</div></section>
+
+</main>
+<footer><div class="wrap">© <span id="year"></span> Kaja Laxmi</div></footer>
+<script>
+const VERIFY={
+"soi-genai-ia3":"https://www.coursera.org/account/accomplishments/verify/9FR632LPO7EX",
+"soi-ad-ia3":"https://www.coursera.org/account/accomplishments/verify/FC9FJWUUAGNL",
+"soi-genai-ia2":"https://www.coursera.org/account/accomplishments/verify/NUVL0QZFIRG1",
+"soi-ad-ia2":"https://www.coursera.org/account/accomplishments/verify/82J6SNHC1G67",
+"tableau":"https://www.coursera.org/account/accomplishments/verify/F0CWJXJW7G4H",
+"prob-stats":"https://www.coursera.org/account/accomplishments/verify/DLE2R2NDXOTI",
+"genai-ia1":"https://www.coursera.org/account/accomplishments/verify/FGH0PTT9JHKF",
+"ia1":"https://www.coursera.org/account/accomplishments/verify/ACEA18Y0CSJS",
+"rdbms":"https://www.coursera.org/account/accomplishments/verify/48FXSMNC3S1A",
+"solidity":"https://www.coursera.org/account/accomplishments/verify/YJDH08XO2OWA",
+"cnn-tensorflow":"https://www.coursera.org/account/accomplishments/verify/M6TD3OQHZQI9",
+"sklearn-regression":"https://www.coursera.org/account/accomplishments/verify/HLCOACZTB5KO",
+"autocad":"https://www.coursera.org/account/accomplishments/verify/JYMLHP0OTII5",
+"sdc":"https://www.coursera.org/account/accomplishments/verify/Y5M94A7YOZQN",
+"webflow":"https://www.coursera.org/account/accomplishments/verify/4QUQWZS21JYB",
+"terraform":"https://www.coursera.org/account/accomplishments/verify/SAXSAMWYZUQB",
+"wireshark":"https://www.coursera.org/account/accomplishments/verify/Y28I05UYNI2J",
+"decryption-python":"https://www.coursera.org/account/accomplishments/verify/FBBW0ZAGRPQ1"
+};
+document.querySelectorAll('.verify').forEach(a=>{const u=(VERIFY[a.dataset.key]||'').trim();if(/^https:\/\/(www\.)?coursera\.org\//.test(u)){a.href=u;a.hidden=false}});
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
